@@ -71,6 +71,7 @@ function chunkText(text, max = 900, overlap = 150) {
   if (cur) chunks.push(cur);
   return chunks;
 }
+
 function assertAllowedUrl(rawUrl) {
   const parsed = new URL(rawUrl);
   if (parsed.protocol !== "https:")
