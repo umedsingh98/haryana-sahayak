@@ -1,3 +1,4 @@
+import path from "node:path";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -24,7 +25,7 @@ const app = express();
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
-app.use(
+app.use("/api",
   cors({
     origin: (origin, cb) => {
       if (!origin || allowedOrigins().has(normalizeOrigin(origin))) {
@@ -68,6 +69,15 @@ app.get("/api/status", (_req, res) =>
   }),
 );
 app.use("/api/ask", askLimiter, askRouter);
+
+// Serve the React build
+const dist = path.resolve(process.cwd(), "../frontend/dist");
+app.use(express.static(dist));
+app.use((req, res, next) => {
+  if (req.method !== "GET" || req.path.startsWith("/api")) return next();
+  res.sendFile(path.join(dist, "index.html"));
+});
+
 app.use((_req, res) => {
   res.status(404).json({ error: "Not found" });
 });
