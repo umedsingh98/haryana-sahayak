@@ -30,11 +30,15 @@ services:
         value: "20"
       - key: CORPUS_CONFIGURED
         value: "true"
-  - type: static
+  - type: web
     name: haryana-sahayak-web
-    rootDir: .
+    runtime: static
     buildCommand: npm ci && npm run build -w frontend
     staticPublishPath: frontend/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
     envVars:
       - key: VITE_API_URL
         sync: false
