@@ -1,7 +1,10 @@
 import fs from "node:fs/promises";
 import yaml from "js-yaml";
 
-const base = (process.env.EVAL_API_URL || `http://localhost:${process.env.PORT || 8080}`).replace(/\/+$/, "");
+const base = (process.env.EVAL_API_URL || process.env.FRONTEND_ORIGIN).replace(
+  /\/+$/,
+  "",
+);
 const delayMs = Number(process.env.EVAL_DELAY_MS || 12000);
 const cases = yaml.load(
   await fs.readFile(new URL("./questions.yaml", import.meta.url), "utf8"),
@@ -17,7 +20,8 @@ function matchesDomain(rawUrl, domain) {
 }
 const results = [];
 for (const [caseIndex, item] of cases.entries()) {
-  if (caseIndex > 0) await new Promise((resolve) => setTimeout(resolve, delayMs));
+  if (caseIndex > 0)
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
   const started = Date.now();
   try {
     const language = item.language || (item.tag === "haryanvi" ? "ha" : "hi");
