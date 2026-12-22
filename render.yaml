@@ -29,7 +29,7 @@ services:
       - key: RATE_LIMIT_PER_MIN
         value: "20"
       - key: CORPUS_CONFIGURED
-        value: "false"
+        value: "true"
   - type: static
     name: haryana-sahayak-web
     rootDir: .
