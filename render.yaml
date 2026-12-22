@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: haryana-sahayak-api
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: npm ci
+    startCommand: npm run start -w backend
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: PINECONE_API_KEY
+        sync: false
+      - key: PINECONE_INDEX
+        value: haryana-sahayak
+      - key: EMBED_MODEL
+        value: multilingual-e5-large
+      - key: TOP_K
+        value: "4"
+      - key: MIN_SCORE
+        value: "0.78"
+      - key: RATE_LIMIT_PER_MIN
+        value: "20"
+      - key: CORPUS_CONFIGURED
+        value: "false"
+  - type: static
+    name: haryana-sahayak-web
+    rootDir: .
+    buildCommand: npm ci && npm run build -w frontend
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false

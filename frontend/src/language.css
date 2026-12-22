@@ -1,0 +1,82 @@
+.language-gate {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+}
+
+.language-gate-card {
+  padding: 48px 24px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e3e9e3;
+  border-radius: 19px;
+  box-shadow: 0 16px 50px #193b2b0b;
+}
+
+.language-gate-card .brand-mark {
+  margin: 0 auto;
+}
+
+.language-gate-card h1 {
+  font-family: "DM Sans", "Noto Sans Devanagari", sans-serif;
+}
+
+.language-gate-card p {
+  color: #6d7c73;
+}
+
+.language-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.language-options button,
+.language-picker select {
+  border: 1px solid #dbe5dc;
+  border-radius: 9px;
+  background: #fff;
+  color: #315b49;
+  font: inherit;
+}
+
+.language-options button {
+  min-width: 120px;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+.language-options button:hover {
+  border-color: #9bb6a1;
+  background: #f5f9f4;
+}
+
+.language-picker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #426c5b;
+  font-size: 12px;
+}
+
+.language-picker select {
+  padding: 8px 26px 8px 9px;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .top-actions {
+    gap: 8px;
+  }
+
+  .language-picker span {
+    display: none;
+  }
+
+  .language-picker select {
+    max-width: 105px;
+    font-size: 11px;
+  }
+}
